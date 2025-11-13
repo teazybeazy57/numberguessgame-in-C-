@@ -1,0 +1,69 @@
+namespace numberguessgame
+{
+    class game
+    {
+        static void Main(string[] args)
+        {
+            Random random = new Random();
+            bool playAgain = true;
+            int attempts;
+            int number;
+            int guess;
+            Console.WriteLine("Welcome to the Number Guessing Game!");
+            Console.WriteLine("I'm thinking of a number between 1-100. Can you guess it?:::");
+            while (playAgain == true)
+            {
+                number = random.Next(1, 101);
+                attempts = 0;
+                for (int i = 0; i < 10; i++)
+                {
+                    Console.WriteLine("please enter your guess:");
+                    guess = Convert.ToInt32(Console.ReadLine());
+                    attempts++;
+                    if (guess < number)
+                    {
+                        Console.WriteLine("low from the number");
+                    }
+                    else if (guess > number)
+                    {
+                        Console.WriteLine("high from the number");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Congratulations! you guessed the number in " + attempts + " attempts."); break;
+                    }
+                }
+                if (attempts == 10)
+                {
+                    Console.WriteLine("You've used all your attempts. The correct number was: " + number);
+                    Console.WriteLine("Do you want to play again? (yes/no)");
+                }
+                else { Console.WriteLine("Do you want to play again? (yes/no)"); }
+
+                string response = Console.ReadLine();
+                if (response.ToLower() == "yes")
+                {
+                    playAgain = true;
+                    attempts = 0;
+                }
+                else
+                {
+                    playAgain = false;
+                    Console.WriteLine("Thank you for playing! Goodbye!");
+                }
+            }
+
+        }
+    }
+}
+
+
+                
+            
+
+
+        
+    
+
+
+            
